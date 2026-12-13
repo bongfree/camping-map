@@ -568,15 +568,12 @@
     }
   });
 
-  /* ── 설정: 우리 가족 고르기, 비밀번호, 이름 바꾸기 ── */
+  /* ── 설정: 우리 가족 고르기, 비밀번호 ── */
   function openSettings() {
     var h = '<div class="sheet-bar"><h2 id="sTitle">우리 가족 고르기</h2><button class="x" type="button" data-close aria-label="닫기">✕</button></div>';
     h += '<div class="members">' + state.members.map(function (m) {
       return '<label><input type="radio" name="me" value="' + m.id + '"' + (state.me === m.id ? ' checked' : '') + '> ' + esc(m.name) + '</label>'; }).join('') + '</div>';
     h += '<p class="muted">고른 가족은 이 폰에만 기억돼요.</p>';
-    h += '<section class="us"><h3>가족 이름 바꾸기</h3><div class="form">' + state.members.map(function (m) {
-      return '<input data-mid="' + m.id + '" value="' + esc(m.name) + '" maxlength="20">'; }).join('') +
-      '<button class="btn" type="button" data-act="rename">이름 저장</button></div></section>';
     h += '<section class="us"><h3>그룹 비밀번호</h3>';
     if (state.pwSet === false) h += '<p class="muted">아직 정하지 않았어요. 멤버들과 같이 쓸 비밀번호를 정해 주세요. 기록을 남길 때 한 번만 넣으면 돼요.</p>' +
       '<div class="form"><input type="password" id="pwNew" placeholder="새 비밀번호 (4자 이상)" autocomplete="new-password"><button class="btn primary" type="button" data-act="setpw">정하기</button></div>';
@@ -605,16 +602,6 @@
       }).catch(function (e) {
         $('sErr').textContent = /BAD_PASSWORD/.test(e.message) ? '지금 비밀번호가 맞지 않아요.' : '저장하지 못했어요.';
       });
-    } else if (a === 'rename') {
-      var inputs = $('settings').querySelectorAll('input[data-mid]');
-      withPw(function (pw) {
-        return Promise.all(Array.prototype.map.call(inputs, function (i) {
-          var id = Number(i.getAttribute('data-mid')), name = i.value.trim();
-          if (!name || name === memberName(id)) return null;
-          return rpc('rename_member', { p_pw: pw, p_id: id, p_name: name });
-        }));
-      }).then(reloadUs).then(function () { updateMe(); toast('이름을 저장했어요'); openSettings(); render(); })
-        .catch(function (e) { if (!/CANCEL|BAD$|NO_PASSWORD/.test(String(e.message))) $('sErr').textContent = '저장하지 못했어요.'; });
     }
   });
   function updateMe() { $('meName').textContent = state.me ? memberName(state.me) : '고르기'; }
