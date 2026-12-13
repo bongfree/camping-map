@@ -76,6 +76,21 @@
   .tag.auto { background: var(--accent-soft); color: var(--accent-2); }
   .tag.want { background: var(--want-soft); color: var(--want); }
   .tag.done { background: #E4E9F2; color: #33507A; }
+  /* 특색 태그: 특색마다 다른 진한 색 */
+  .tag.f { color: #fff; font-weight: 600; }
+  .tag.f-산뷰 { background: #3F6212; }
+  .tag.f-강뷰 { background: #0E7490; }
+  .tag.f-바다 { background: #1D4ED8; }
+  .tag.f-키즈 { background: #C2410C; }
+  .tag.f-키즈후보 { background: #fff; color: #C2410C; box-shadow: inset 0 0 0 1.5px #C2410C; }
+  .tag.f-조용 { background: #6D28D9; }
+  .tag.f-반려 { background: #BE185D; }
+  .chip[data-f="산뷰"][aria-pressed="true"] { background: #3F6212; border-color: #3F6212; }
+  .chip[data-f="강뷰"][aria-pressed="true"] { background: #0E7490; border-color: #0E7490; }
+  .chip[data-f="바다"][aria-pressed="true"] { background: #1D4ED8; border-color: #1D4ED8; }
+  .chip[data-f="키즈"][aria-pressed="true"] { background: #C2410C; border-color: #C2410C; }
+  .chip[data-f="조용"][aria-pressed="true"] { background: #6D28D9; border-color: #6D28D9; }
+  .chip[data-f="반려"][aria-pressed="true"] { background: #BE185D; border-color: #BE185D; }
   .empty { color: var(--muted); text-align: center; padding: 24px 8px; }
 
   @media (min-width: 900px) {
@@ -313,12 +328,12 @@
     return arr;
   }
   function cardHtml(s) {
-    var tags = s._auto.map(function (t) { return '<span class="tag auto">' + t + '</span>'; });
+    var tags = s._auto.map(function (t) { return '<span class="tag f f-' + t + '">' + t + '</span>'; });
     var mt = manualTags(s.id);
-    if (mt.indexOf('키즈') >= 0) tags.push('<span class="tag auto">키즈</span>');
-    else if (s._kidsHint) tags.push('<span class="tag">키즈 후보</span>');
-    if (mt.indexOf('조용') >= 0) tags.push('<span class="tag auto">조용</span>');
-    if (s._pet) tags.push('<span class="tag">반려동물</span>');
+    if (mt.indexOf('키즈') >= 0) tags.push('<span class="tag f f-키즈">키즈</span>');
+    else if (s._kidsHint) tags.push('<span class="tag f f-키즈후보">키즈 후보</span>');
+    if (mt.indexOf('조용') >= 0) tags.push('<span class="tag f f-조용">조용</span>');
+    if (s._pet) tags.push('<span class="tag f f-반려">반려동물</span>');
     var w = marksOf(s.id, 'want').length, d = marksOf(s.id, 'visited').length;
     if (w) tags.push('<span class="tag want">가보고 싶어요 ' + w + '</span>');
     if (d) tags.push('<span class="tag done">다녀왔어요 ' + d + '</span>');
