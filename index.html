@@ -355,9 +355,10 @@
     state.map = map;
     state.cluster = new kakao.maps.MarkerClusterer({ map: map, averageCenter: true, minLevel: 9, gridSize: 50 });
     new kakao.maps.CustomOverlay({ map: map, position: new kakao.maps.LatLng(BASE.lat, BASE.lng),
-      content: '<div class="home-pin">출발 · 트레이더스 연산</div>', yAnchor: 1.4, zIndex: 3 });
+      content: '<div class="home-pin">출발 · 트레이더스 연산</div>', yAnchor: -0.6, zIndex: 1 });
     state.label = new kakao.maps.CustomOverlay({ yAnchor: 0, zIndex: 5 });
     kakao.maps.event.addListener(map, 'idle', function () { state.bounds = map.getBounds(); render(); });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { map.relayout(); }, 150); });
     fitAll();
   }
   function fitAll() {
