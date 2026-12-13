@@ -378,7 +378,7 @@
   function render() {
     var all = sorted(filtered());
     var shown = state.inBoundsOnly && state.map ? all.filter(inBounds) : all;
-    $('list').innerHTML = shown.length ? shown.slice(0, 300).map(cardHtml).join('') :
+    $('list').innerHTML = shown.length ? shown.slice(0, 1000).map(cardHtml).join('') :
       '<li class="empty">' + (all.length ? '지금 지도 화면 안에는 없어요. 지도를 넓혀 보세요.' : '조건에 맞는 캠핑장이 없어요.') + '</li>';
     $('count').textContent = (state.inBoundsOnly && state.map && shown.length !== all.length)
       ? '지도 화면 안 ' + shown.length + '곳 / 전체 ' + all.length + '곳'
