@@ -212,6 +212,11 @@
     var h = Math.floor(m / 60), mm = m % 60;
     return h ? (h + '시간' + (mm ? ' ' + mm + '분' : '')) : (mm + '분');
   }
+  function timeText(s) {
+    if (s.drive_min == null) return '';
+    if (s.drive_km && s.drive_min > s.drive_km * 2.5) return ' · 배 이동 포함';
+    return ' · 약 ' + fmtMin(s.drive_min);
+  }
   function shortSido(s) {
     s = s || '';
     return s.replace('광역시', '').replace('경상남도', '경남').replace('경상북도', '경북').replace(/시$/, '');
@@ -321,7 +326,7 @@
       .map(function (x) { return x.indexOf('자동차') >= 0 ? '오토' : '일반'; }).join('·');
     return '<li><button type="button" class="card' + (state.selected === s.id ? ' sel' : '') + '" data-id="' + esc(s.id) + '">' +
       '<div class="row1"><span class="name">' + esc(s.name) + '</span><span class="dist">차로 ' + (s.drive_km != null ? Math.round(s.drive_km) + 'km' : '?') + '</span></div>' +
-      '<div class="meta">' + esc(shortSido(s.sido) + ' ' + (s.sigungu || '')) + ' · ' + ind + (s.drive_min != null ? ' · 약 ' + fmtMin(s.drive_min) : '') + '</div>' +
+      '<div class="meta">' + esc(shortSido(s.sido) + ' ' + (s.sigungu || '')) + ' · ' + ind + timeText(s) + '</div>' +
       (tags.length ? '<div class="tags">' + tags.join('') + '</div>' : '') +
       '</button></li>';
   }
@@ -428,7 +433,7 @@
     if (s.image_url && /^https?:\/\//.test(s.image_url)) h += '<img class="photo" alt="" loading="lazy" src="' + esc(s.image_url) + '" onerror="this.remove()">';
     if (s.line_intro) h += '<p class="intro">' + esc(s.line_intro) + '</p>';
     h += '<dl class="facts">';
-    h += '<dt>거리</dt><dd>차로 ' + (s.drive_km != null ? s.drive_km + 'km' : '계산 안 됨') + (s.drive_min != null ? ' · 약 ' + fmtMin(s.drive_min) : '') + ' <span class="muted">(트레이더스 연산점 출발)</span></dd>';
+    h += '<dt>거리</dt><dd>차로 ' + (s.drive_km != null ? s.drive_km + 'km' : '계산 안 됨') + timeText(s) + ' <span class="muted">(트레이더스 연산점 출발)</span></dd>';
     h += '<dt>주소</dt><dd>' + esc(s.addr || '') + '</dd>';
     h += '<dt>업종</dt><dd>' + esc(ind) + '</dd>';
     if (s.lct_cl) h += '<dt>입지</dt><dd>' + esc(s.lct_cl) + '</dd>';
