@@ -460,6 +460,7 @@
     h += '<div class="links">';
     h += '<a href="' + esc(kakaoRoute) + '" target="_blank" rel="noopener">카카오맵 길찾기</a>';
     h += '<a href="' + esc(blog) + '" target="_blank" rel="noopener">네이버 블로그 후기</a>';
+    h += '<a href="' + esc('https://search.naver.com/search.naver?query=' + encodeURIComponent(s.name + ' 캠핏')) + '" target="_blank" rel="noopener">캠핏에서 검색</a>';
     if (resv) h += '<a href="' + esc(resv) + '" target="_blank" rel="noopener">예약</a>';
     if (home) h += '<a href="' + esc(home) + '" target="_blank" rel="noopener">홈페이지</a>';
     h += '</div>';
