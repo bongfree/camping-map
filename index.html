@@ -307,6 +307,12 @@
       if (sg === '경주시') return /감포|양남|문무대왕|양북/.test(a);
       return false;
     }
+    if (/전라남도|전남/.test(sido)) {
+      if (/^(여수시|고흥군|보성군|장흥군|강진군|완도군|해남군|진도군|신안군|목포시|무안군|영암군)$/.test(sg)) return true;
+      if (sg === '순천시') return /별량|해룡|순천만/.test(a);
+      if (sg === '광양시') return /진월|태인|금호|중마|골약/.test(a);
+      return false;
+    }
     return false;
   }
   function autoTags(s) {
@@ -647,7 +653,7 @@
 
   /* ── 시작 ── */
   loadAll().then(function () {
-    $('sub').textContent = '트레이더스 연산점에서 차로 150km · 일반·오토캠핑장 ' + state.sites.length + '곳';
+    $('sub').textContent = '트레이더스 연산점에서 차로 200km · 일반·오토캠핑장 ' + state.sites.length + '곳';
     updateMe();
     render();
     if (!state.sites.length) $('list').innerHTML = '<li class="empty">아직 캠핑장 목록을 받지 않았어요.</li>';
