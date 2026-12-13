@@ -289,11 +289,32 @@
   }
 
   /* ── 태그 ── */
+  // 고캠핑 입지 값은 쉼표로 나뉜 단어 목록이라 단어 단위로 비교해요.
+  // 바다는 고캠핑이 내륙 캠핑장에 해변·섬을 잘못 적은 경우가 있어서, 바닷가 지역일 때만 붙여요.
+  function isCoastal(s) {
+    var sido = s.sido || '', sg = s.sigungu || '', a = s.addr || '';
+    if (/부산/.test(sido)) return !/^(금정구|동래구|연제구|부산진구|북구|사상구)$/.test(sg);
+    if (/울산/.test(sido)) return /^(동구|북구|남구)$/.test(sg) || /서생|온산/.test(a);
+    if (/경상남도|경남/.test(sido)) {
+      if (/^(거제시|통영시|남해군|사천시|고성군)$/.test(sg)) return true;
+      if (sg === '창원시') return /마산합포|진해|성산구/.test(a);
+      if (sg === '하동군') return /금남|진교|금성/.test(a);
+      return false;
+    }
+    if (/경상북도|경북/.test(sido)) {
+      if (/^(영덕군|울진군)$/.test(sg)) return true;
+      if (sg === '포항시') return !/기계면|기북면|죽장면|신광면/.test(a);
+      if (sg === '경주시') return /감포|양남|문무대왕|양북/.test(a);
+      return false;
+    }
+    return false;
+  }
   function autoTags(s) {
-    var l = s.lct_cl || '', t = [];
-    if (/산|숲/.test(l)) t.push('산뷰');
-    if (/강|호수|계곡/.test(l)) t.push('강뷰');
-    if (/해변|섬/.test(l)) t.push('바다');
+    var w = (s.lct_cl || '').split(',').map(function (x) { return x.trim(); }), t = [];
+    function has() { for (var i = 0; i < arguments.length; i++) if (w.indexOf(arguments[i]) >= 0) return true; return false; }
+    if (has('산', '숲')) t.push('산뷰');
+    if (has('강', '호수', '계곡')) t.push('강뷰');
+    if (has('해변', '섬') && isCoastal(s)) t.push('바다');
     var fac = (s.sbrs || '') + ',' + (s.posbl || '') + ',' + (s.theme || '');
     s._kidsHint = /놀이터|물놀이/.test(fac);
     s._pet = /^가능/.test((s.animal || '').trim());
